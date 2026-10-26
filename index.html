@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Torfæra Iceland</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Barlow+Condensed:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0e0f; --panel: rgba(18, 21, 22, 0.86); --panel2: rgba(30, 34, 33, 0.9); --line: rgba(255,255,255,0.09);
+    --green: #8bbf3f; --olive: #4a5d27; --red: #d7192f; --blue: #02529C; --text: #eef0ea; --muted: #9aa197; --gold: #f3c300;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); color: var(--text); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; user-select: none; -webkit-user-select: none; touch-action: none; }
+  #game { position: fixed; inset: 0; }
+  #game canvas { display: block; width: 100%; height: 100%; }
+  .screen { position: fixed; inset: 0; display: none; z-index: 10; }
+  .screen.show { display: flex; }
+  h1, h2, h3, .rug { font-family: 'Black Ops One', Impact, sans-serif; font-weight: 400; letter-spacing: 0.02em; margin: 0; }
+  button { font-family: inherit; cursor: pointer; }
+  .flagbar { height: 6px; background: linear-gradient(90deg, var(--blue) 0 40%, #fff 40% 44%, var(--red) 44% 52%, #fff 52% 56%, var(--blue) 56%); }
+
+  /* loading */
+  #loading { align-items: center; justify-content: center; flex-direction: column; gap: 18px; background: radial-gradient(ellipse at 50% 30%, #23291f, #08090a 70%); z-index: 50; }
+  #loading .bar { width: min(380px, 70vw); height: 8px; background: #222; border-radius: 4px; overflow: hidden; }
+  #loading .bar div { height: 100%; width: 10%; background: var(--green); transition: width .2s; }
+
+  /* main menu */
+  #menu { background: linear-gradient(90deg, rgba(8,9,10,0.92) 0%, rgba(8,9,10,0.7) 34%, rgba(8,9,10,0) 62%); }
+  .menu-left { width: min(440px, 100%); padding: max(28px, env(safe-area-inset-top)) 34px 28px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
+  .logo { line-height: 0.86; margin-bottom: 4px; }
+  .logo .t1 { font-size: clamp(44px, 7vw, 76px); color: #fff; text-shadow: 0 4px 0 #000, 0 0 40px rgba(139,191,63,.25); }
+  .logo .t2 { font-size: clamp(24px, 3.6vw, 36px); color: var(--green); letter-spacing: 0.3em; }
+  .tag { color: var(--muted); font-size: 18px; margin: 6px 0 16px; }
+  .mbtn { position: relative; text-align: left; padding: 12px 20px; font-family: 'Black Ops One', Impact; font-size: 26px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-left: 6px solid var(--olive); clip-path: polygon(0 0, 100% 0, 96% 100%, 0 100%); transition: transform .12s, background .12s, border-color .12s; }
+  .mbtn:hover, .mbtn:focus-visible { transform: translateX(8px); background: #2a3324; border-left-color: var(--green); outline: none; }
+  .mbtn.primary { background: linear-gradient(90deg, #4f6a22, #33451a); border-left-color: var(--gold); font-size: 32px; }
+  .mbtn small { display: block; font-family: 'Barlow Condensed'; font-size: 15px; color: var(--muted); letter-spacing: .04em; }
+  .money { font-family: 'Black Ops One'; font-size: 22px; color: var(--gold); }
+  .menu-car { position: absolute; right: 2vw; bottom: 4vh; width: min(46vw, 640px); pointer-events: none; filter: drop-shadow(0 18px 24px rgba(0,0,0,.6)); }
+  .hint { color: var(--muted); font-size: 15px; margin-top: auto; padding-top: 14px; }
+
+  /* panels */
+  .overlay { background: rgba(6,7,8,0.72); backdrop-filter: blur(3px); align-items: center; justify-content: center; padding: 16px; }
+  .panel { width: min(980px, 100%); max-height: 100%; overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-top: 0; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 24px; border-bottom: 1px solid var(--line); }
+  .panel-head h2 { font-size: 34px; }
+  .panel-body { padding: 20px 24px 24px; }
+  .back { background: none; border: 1px solid var(--line); color: var(--text); padding: 8px 16px; font-size: 18px; }
+  .back:hover { border-color: var(--green); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .card { text-align: left; background: var(--panel2); border: 1px solid var(--line); color: var(--text); padding: 16px; border-bottom: 4px solid var(--olive); transition: transform .12s, border-color .12s; }
+  .card:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--green); }
+  .card:disabled { opacity: .45; cursor: not-allowed; }
+  .card h3 { font-size: 22px; margin-bottom: 4px; }
+  .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .card .meta { margin-top: 10px; display: flex; gap: 10px; font-size: 15px; color: var(--muted); align-items: center; flex-wrap: wrap; }
+  .medal { display: inline-block; width: 18px; height: 18px; border-radius: 50%; vertical-align: -3px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.3); }
+  .medal.gold { background: #f3c300; } .medal.silver { background: #c9ced3; } .medal.bronze { background: #c47a3a; } .medal.finish { background: #555; }
+  .chip { padding: 2px 8px; border: 1px solid var(--line); font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; font-size: 18px; }
+  td, th { padding: 7px 10px; text-align: left; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 15px; }
+  tr.me td { color: var(--gold); font-weight: 800; }
+  .big-btn { font-family: 'Black Ops One'; font-size: 24px; padding: 12px 26px; background: linear-gradient(90deg, #4f6a22, #33451a); color: #fff; border: 1px solid var(--green); }
+  .big-btn.alt { background: var(--panel2); border-color: var(--line); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+
+  /* garage */
+  .garage-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+  .upg { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 12px; background: var(--panel2); border: 1px solid var(--line); margin-bottom: 8px; align-items: center; }
+  .upg b { font-size: 19px; } .upg span { color: var(--muted); font-size: 15px; }
+  .pips { display: flex; gap: 4px; } .pips i { width: 22px; height: 8px; background: #333; } .pips i.on { background: var(--green); }
+  .buy { grid-row: span 2; background: #2a3324; color: #fff; border: 1px solid var(--green); padding: 8px 12px; font-size: 17px; min-width: 110px; }
+  .buy:disabled { opacity: .4; border-color: var(--line); cursor: not-allowed; }
+  .slider { margin: 12px 0 16px; } .slider label { display: flex; justify-content: space-between; font-size: 18px; } .slider label em { color: var(--muted); font-style: normal; font-size: 15px; }
+  input[type=range] { width: 100%; accent-color: var(--green); height: 28px; }
+  .stat { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 8px; margin: 6px 0; font-size: 17px; }
+  .stat .b { height: 8px; background: #2a2e2c; } .stat .b div { height: 100%; background: linear-gradient(90deg, var(--olive), var(--green)); }
+  .carimg { width: 100%; margin-bottom: 10px; }
+  .soft-edge { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%); }
+  select { font-family: inherit; font-size: 18px; background: #1d2120; color: var(--text); border: 1px solid var(--line); padding: 6px 10px; }
+
+  /* HUD */
+  #hud { pointer-events: none; z-index: 5; }
+  .hud-tl { position: absolute; left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); background: var(--panel); border-left: 5px solid var(--green); padding: 8px 16px 10px; min-width: 210px; }
+  .hud-tl .track { color: var(--muted); font-size: 16px; text-transform: uppercase; letter-spacing: .08em; }
+  .hud-tl .time { font-family: 'Black Ops One'; font-size: 40px; line-height: 1.05; }
+  .hud-tl .sub { display: flex; gap: 14px; font-size: 18px; }
+  .hud-tl .pen { color: #ff6a6a; }
+  #minimap { position: absolute; right: max(14px, env(safe-area-inset-right)); top: max(14px, env(safe-area-inset-top)); width: 190px; height: 190px; border: 2px solid rgba(255,255,255,.15); background: #111; border-radius: 50%; }
+  .hud-br { position: absolute; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; gap: 10px; align-items: flex-end; }
+  #gauges { width: 330px; height: 180px; }
+  .drive { background: var(--panel); padding: 10px 12px; width: 130px; font-size: 15px; }
+  .drive .lbl { font-family: 'Black Ops One'; font-size: 22px; color: var(--green); text-align: center; }
+  .wheelsvg { display: block; margin: 4px auto; }
+  .locks { display: flex; justify-content: space-between; } .locks span { padding: 1px 5px; border: 1px solid #444; color: #666; font-size: 13px; } .locks span.on { color: #111; background: var(--gold); border-color: var(--gold); }
+  .bars { margin-top: 6px; } .bars .b { height: 7px; background: #2b2b2b; margin: 2px 0 6px; } .bars .b div { height: 100%; }
+  #boostbar div { background: linear-gradient(90deg, #2aa4ff, #9ff); }
+  .dmgpanel { margin-top: 2px; border-top: 1px solid var(--line); padding-top: 6px; }
+  .dmgpanel.hit { animation: dmgflash .6s; }
+  @keyframes dmgflash { 0% { background: rgba(215,25,47,.7); } 100% { background: transparent; } }
+  .dmghead { font-family: 'Black Ops One'; font-size: 13px; display: flex; justify-content: space-between; color: #ddd; margin-bottom: 3px; }
+  .drow { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+  .drow .b { height: 6px; background: #2b2b2b; } .drow .b div { height: 100%; width: 0; background: #8bbf3f; }
+  .workshop .upg span.pct { font-weight: 800; }
+  #feed { position: absolute; left: 50%; top: 16%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  #feed div { font-family: 'Black Ops One'; font-size: 26px; padding: 4px 16px; background: rgba(0,0,0,.55); animation: pop 2.2s forwards; text-shadow: 0 2px 0 #000; white-space: nowrap; }
+  #feed .good { color: #a7ff6b; } #feed .bad { color: #ff6a6a; }
+  #feed .count { font-size: 110px; background: none; color: #fff; animation: popbig 1s forwards; }
+  #feed .go { color: var(--green); }
+  @keyframes pop { 0% { opacity: 0; transform: scale(.7); } 10% { opacity: 1; transform: scale(1.05); } 15% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes popbig { 0% { opacity: 0; transform: scale(2); } 20% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.8); } }
+  #stuck { position: absolute; left: 50%; bottom: 26%; transform: translateX(-50%); font-size: 22px; max-width: 92vw; width: max-content; text-align: center; background: rgba(215,25,47,.85); padding: 6px 18px; display: none; font-weight: 800; }
+  #camhint { position: absolute; left: 16px; bottom: 14px; color: rgba(255,255,255,.55); font-size: 15px; }
+  #surface { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 16px; color: rgba(255,255,255,.7); letter-spacing: .1em; text-transform: uppercase; }
+
+  /* touch */
+  #touch { z-index: 6; pointer-events: none; display: none; }
+  #touch.show { display: block; }
+  .tbtn { position: absolute; pointer-events: auto; width: 76px; height: 76px; border-radius: 50%; background: rgba(20,24,22,.55); border: 2px solid rgba(255,255,255,.25); color: #fff; font-family: 'Black Ops One'; font-size: 16px; display: flex; align-items: center; justify-content: center; touch-action: none; }
+  .tbtn.on { background: rgba(139,191,63,.6); border-color: var(--green); }
+  .tbtn.sm { width: 52px; height: 52px; font-size: 13px; }
+  #pausebtn { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 7; background: var(--panel); color: #fff; border: 1px solid var(--line); padding: 6px 14px; font-size: 16px; display: none; }
+
+  /* results */
+  .res-head { text-align: center; padding: 10px 0 4px; }
+  .res-head .bigmedal { width: 70px; height: 70px; border-radius: 50%; margin: 0 auto 8px; box-shadow: inset 0 -5px 0 rgba(0,0,0,.25), 0 0 40px rgba(243,195,0,.3); }
+  .res-time { font-family: 'Black Ops One'; font-size: 52px; }
+  .res-sum { display: flex; justify-content: center; gap: 22px; color: var(--muted); font-size: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+
+
+  /* ---- 3D garage ---- */
+  #garage { pointer-events: none; z-index: 12; }
+  #garage > * { pointer-events: auto; }
+  .g-top { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: max(12px, env(safe-area-inset-top)) 18px 0; pointer-events: none; }
+  .g-top > * { pointer-events: auto; }
+  .g-name { font-size: clamp(40px, 6vw, 72px); line-height: 0.9; color: #fff; text-shadow: 0 3px 0 #000, 0 0 30px rgba(0,0,0,.6); }
+  .g-engine { font-size: 19px; color: var(--gold); font-weight: 800; text-shadow: 0 2px 4px #000; margin-top: 4px; }
+  .g-tabs { position: absolute; left: 14px; top: 128px; width: 200px; display: flex; flex-direction: column; gap: 6px; }
+  .g-tabs > button { text-align: left; font-family: 'Black Ops One'; font-size: 15px; padding: 9px 12px; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-left: 4px solid var(--olive); }
+  .g-tabs > button.on { border-left-color: var(--gold); background: #2a3324; }
+  .g-actions { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+  .g-actions .big-btn { font-size: 18px; padding: 10px; }
+  .g-link { background: none; border: 0; color: var(--muted); text-decoration: underline; font-size: 15px; text-align: left; padding: 2px; }
+  .g-dirty { font-size: 14px; color: var(--gold); min-height: 18px; }
+  .g-panel { position: absolute; right: 14px; top: 110px; bottom: 120px; width: min(420px, 40vw); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); padding: 14px 16px; }
+  .g-panel h3 { font-size: 20px; margin: 4px 0 10px; } .g-panel h4 { font-family: 'Black Ops One'; font-weight: 400; font-size: 15px; color: var(--green); margin: 16px 0 6px; letter-spacing: .04em; }
+  .g-panel p.note { color: var(--muted); font-size: 15px; margin: 4px 0 8px; }
+  .g-stats { position: absolute; left: 230px; bottom: 120px; width: 300px; background: var(--panel); border: 1px solid var(--line); padding: 10px 14px; font-size: 15px; }
+  .g-stats .st { display: grid; grid-template-columns: 96px 1fr auto; gap: 6px; align-items: center; margin: 3px 0; }
+  .g-stats .st .b { height: 7px; background: #2a2e2c; } .g-stats .st .b div { height: 100%; background: linear-gradient(90deg, var(--olive), var(--green)); }
+  .g-stats .st em { font-style: normal; font-weight: 800; min-width: 74px; text-align: right; }
+  .up { color: #8bff6b; } .down { color: #ff6a6a; }
+  .g-bottom { position: absolute; left: 0; right: 0; bottom: max(10px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+  .g-bottom > * { pointer-events: auto; }
+  .g-views { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; max-width: 92vw; }
+  .g-views button, .g-engine-ctl button { background: var(--panel); color: var(--text); border: 1px solid var(--line); padding: 6px 10px; font-size: 15px; font-weight: 600; }
+  .g-views button.on { border-color: var(--gold); color: var(--gold); }
+  .g-engine-ctl { display: flex; gap: 6px; align-items: center; background: var(--panel); padding: 4px; border: 1px solid var(--line); }
+  .g-engine-ctl button.on { background: #7a1c1c; border-color: #d7192f; }
+  .g-engine-ctl button:disabled { opacity: .4; }
+  #gRev { user-select: none; touch-action: none; }
+  .opt { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 10px; background: var(--panel2); border: 1px solid var(--line); margin-bottom: 6px; cursor: pointer; }
+  .opt.sel { border-color: var(--gold); } .opt.prev { border-color: #6fb5ff; border-style: dashed; }
+  .opt b { font-size: 17px; } .opt span { color: var(--muted); font-size: 14px; grid-column: 1; }
+  .opt .tag { grid-row: span 2; font-size: 14px; font-weight: 800; }
+  .lvls { display: flex; flex-direction: column; gap: 4px; }
+  .lvl { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: center; padding: 6px 8px; background: var(--panel2); border: 1px solid var(--line); cursor: pointer; font-size: 15px; }
+  .lvl.inst { border-color: var(--green); } .lvl.prev { border-color: #6fb5ff; border-style: dashed; } .lvl.locked { opacity: .5; }
+  .lvl i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #555; } .lvl.inst i, .lvl.own i { background: var(--green); border-color: var(--green); }
+  .gs { margin: 10px 0; } .gs label { display: flex; justify-content: space-between; font-size: 16px; } .gs label em { color: var(--gold); font-style: normal; font-weight: 800; }
+  .gs small { color: var(--muted); font-size: 13px; display: block; }
+  .swatches { display: flex; flex-wrap: wrap; gap: 6px; } .swatches button { width: 34px; height: 34px; border: 2px solid #333; border-radius: 4px; } .swatches button.sel { border-color: #fff; box-shadow: 0 0 0 2px var(--gold); }
+  .buybar { position: sticky; bottom: -14px; background: #1b2620; border: 1px solid #6fb5ff; padding: 8px 10px; margin: 10px -6px -6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px; }
+  .carsel { padding: 12px; background: var(--panel2); border: 1px solid var(--line); margin-bottom: 10px; cursor: pointer; border-left: 6px solid var(--olive); }
+  .carsel.sel { border-color: var(--gold); border-left-color: var(--gold); }
+  .carsel .nm { font-family: 'Black Ops One'; font-size: 34px; line-height: 1; } .carsel .en { color: var(--gold); font-weight: 800; font-size: 17px; margin: 4px 0; } .carsel p { margin: 0; color: var(--muted); font-size: 15px; }
+  .spec { width: 100%; font-size: 15px; } .spec td { padding: 3px 6px; border-bottom: 1px solid var(--line); } .spec td:first-child { color: var(--muted); }
+  #gDyno { width: 100%; height: 150px; background: #0e1110; border: 1px solid var(--line); }
+  @media (max-width: 900px) {
+    .g-tabs { top: auto; bottom: 0; left: 0; right: 0; width: auto; flex-direction: row; overflow-x: auto; padding: 6px; background: rgba(10,12,12,.9); }
+    .g-tabs > button { white-space: nowrap; font-size: 13px; padding: 7px 9px; }
+    .g-actions { flex-direction: row; margin: 0; align-items: center; } .g-actions .big-btn { font-size: 14px; padding: 7px 9px; white-space: nowrap; } .g-dirty { display: none; }
+    .g-panel { left: 8px; right: 8px; width: auto; top: auto; bottom: 56px; height: 40vh; }
+    .g-stats { display: none; } .g-bottom { top: 92px; bottom: auto; } .g-views button { font-size: 12px; padding: 4px 6px; } #gTach { display: none; }
+    .g-name { font-size: 34px; } .g-engine { font-size: 14px; }
+  }
+
+  @media (max-width: 760px) {
+    .menu-car { width: 70vw; right: -6vw; bottom: 2vh; opacity: .55; }
+    .garage-wrap { grid-template-columns: 1fr; }
+    #gauges { width: 220px; height: 120px; }
+    .drive { width: 100px; font-size: 13px; }
+    #minimap { width: 120px; height: 120px; }
+    .hud-tl { min-width: 0; padding: 6px 10px; } .hud-tl .time { font-size: 28px; } .hud-tl .sub { font-size: 15px; }
+    #feed div { font-size: 19px; } #feed .count { font-size: 80px; }
+    .hud-br { bottom: auto; top: 136px; right: 6px; transform-origin: top right; transform: scale(.62); }
+    .drive { display: none; }
+    #camhint { display: none; }
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "/src/audio.js": "/src/audio.js?v=88",
+  "/src/venues/index.js": "/src/venues/index.js?v=88",
+  "/src/venues/hella.js": "/src/venues/hella.js?v=88",
+  "/src/garageScene.js": "/src/garageScene.js?v=88",
+  "/src/garage.js": "/src/garage.js?v=88",
+  "/src/builds.js": "/src/builds.js?v=88",
+  "/src/engines.js": "/src/engines.js?v=88",
+  "/src/carModel.js": "/src/carModel.js?v=88",
+  "/src/cockpit.js": "/src/cockpit.js?v=88",
+  "/src/effects.js": "/src/effects.js?v=88",
+  "/src/main.js": "/src/main.js?v=88",
+  "/src/noise.js": "/src/noise.js?v=88",
+  "/src/progress.js": "/src/progress.js?v=88",
+  "/src/race.js": "/src/race.js?v=88",
+  "/src/scene.js": "/src/scene.js?v=88",
+  "/src/vehicle.js": "/src/vehicle.js?v=88",
+  "/src/weather.js": "/src/weather.js?v=88",
+  "/src/world.js": "/src/world.js?v=88",
+  "/src/tires.js": "/src/tires.js?v=88"
+} }
+</script>
+</head>
+<body>
+<div id="game"></div>
+
+<div id="loading" class="screen show">
+  <h1 style="font-size:56px">TORFÆRA</h1>
+  <div style="color:var(--green);letter-spacing:.3em">ICELAND</div>
+  <div class="bar"><div id="loadbar"></div></div>
+  <div id="loadtext" style="color:var(--muted)">Mótar landslagið…</div>
+</div>
+
+<div id="menu" class="screen">
+  <div class="menu-left">
+    <div class="flagbar" style="width:120px"></div>
+    <div class="logo"><h1 class="t1">TORFÆRA</h1><div class="t2 rug">ICELAND</div></div>
+    <div class="tag">Íslensk torfærukeppni · climb, crawl, splash</div>
+    <button class="mbtn primary" data-go="play">PLAY<small>Time Trial · Hill Climb · Obstacle Challenge</small></button>
+    <button class="mbtn" data-go="venues">REAL TRACKS<small>Hella · Tröllkonugil (approximate recreation)</small></button>
+    <button class="mbtn" data-go="career">CAREER<small>From beginner to Icelandic champion</small></button>
+    <button class="mbtn" data-go="free">FREE ROAM<small>Explore the arena, no timer</small></button>
+    <button class="mbtn" data-go="champ">CHAMPIONSHIP<small>Eight stages, points against rivals</small></button>
+    <button class="mbtn" data-go="garage">GARAGE<small>Tímaur &amp; Túttan · tune, customise, repair, test</small></button>
+    <button class="mbtn" data-go="settings">SETTINGS</button>
+    <div class="money" id="menuMoney"></div>
+    <div class="hint">W/S drive · A/D steer · Space handbrake · Shift nitrous · L low range · R recover · C camera · V wipers · Esc pause</div>
+  </div>
+  <img class="menu-car" id="menuCar" alt="">
+</div>
+
+<div id="play" class="screen overlay"><div class="panel"><div class="flagbar"></div>
+  <div class="panel-head"><h2>PLAY</h2><button class="back" data-go="menu">‹ Back</button></div>
+  <div class="panel-body"><div class="grid" id="playGrid"></div></div>
+</div></div>
+
+<div id="career" class="screen overlay"><div class="panel"><div class="flagbar"></div>
+  <div class="panel-head"><h2>CAREER</h2><div class="row"><span class="money" id="careerMoney"></span><button class="back" data-go="menu">‹ Back</button></div></div>
+  <div class="panel-body"><p style="margin-top:0;color:var(--muted);font-size:17px">Win a medal to unlock the next round. Prize money pays for upgrades in the garage.</p><div class="grid" id="careerGrid"></div><h3 style="font-size:22px;margin:22px 0 10px">CHALLENGES · bonus money</h3><div class="grid" id="challenges"></div></div>
+</div></div>
+
+<div id="champ" class="screen overlay"><div class="panel"><div class="flagbar"></div>
+  <div class="panel-head"><h2>ÍSLANDSMEISTARAMÓT</h2><button class="back" data-go="menu">‹ Back</button></div>
+  <div class="panel-body" id="champBody"></div>
+</div></div>
+
+<div id="garage" class="screen">
+  <div class="g-top">
+    <div class="g-title"><div class="flagbar" style="width:110px;margin-bottom:6px"></div><div class="g-name rug" id="gName">TÍMAUR</div><div class="g-engine" id="gEngine"></div></div>
+    <div class="row"><span class="money" id="garageMoney"></span><button class="back" id="gBack">‹ Back</button></div>
+  </div>
+  <nav class="g-tabs" id="gTabs">
+    <button data-tab="select">VEHICLE SELECT</button><button data-tab="engine">ENGINE</button><button data-tab="suspension">SUSPENSION</button>
+    <button data-tab="tires">TIRES &amp; WHEELS</button><button data-tab="drivetrain">DRIVETRAIN</button><button data-tab="body">BODY &amp; PAINT</button>
+    <button data-tab="repairs">REPAIRS</button>
+    <div class="g-actions">
+      <button class="big-btn" id="gTest">TEST DRIVE</button>
+      <button class="big-btn alt" id="gSave">SAVE BUILD</button>
+      <button class="g-link" id="gDefaults">Restore default settings</button>
+      <div id="gDirty" class="g-dirty"></div>
+    </div>
+  </nav>
+  <aside class="g-panel" id="gPanel"></aside>
+  <div class="g-stats" id="gStats"></div>
+  <div class="g-bottom">
+    <div class="g-views" id="gViews">
+      <button data-view="orbit">Orbit</button><button data-view="front">Front</button><button data-view="rear">Rear</button><button data-view="left">Left</button><button data-view="right">Right</button><button data-view="top">Top</button>
+      <button data-view="engine">Engine bay</button><button data-view="wheels">Wheels &amp; suspension</button><button data-view="interior">Interior</button>
+    </div>
+    <div class="g-engine-ctl"><button id="gStart">▶ START ENGINE</button><button id="gRev" disabled>REV (hold)</button><canvas id="gTach" width="300" height="60"></canvas></div>
+  </div>
+</div>
+
+<div id="venues" class="screen overlay"><div class="panel" style="width:min(820px,100%)"><div class="flagbar"></div>
+  <div class="panel-head"><h2>REAL TRACKS</h2><button class="back" data-go="menu">‹ Back</button></div>
+  <div class="panel-body" id="venueBody"></div>
+</div></div>
+
+<div id="settings" class="screen overlay"><div class="panel" style="width:min(560px,100%)"><div class="flagbar"></div>
+  <div class="panel-head"><h2>SETTINGS</h2><button class="back" data-go="menu">‹ Back</button></div>
+  <div class="panel-body">
+    <div class="slider"><label>Graphics quality</label><select id="setQuality"><option value="low">Low (fast)</option><option value="medium">Medium</option><option value="high">High</option></select><div style="color:var(--muted);font-size:14px;margin-top:4px">Quality changes apply after reload.</div></div>
+    <div class="slider"><label>Volume</label><input type="range" min="0" max="1" step="0.05" id="setVolume"></div>
+    <div class="slider"><label>Camera rotate sensitivity</label><input type="range" min="0.3" max="2" step="0.1" id="setSens"></div>
+    <div class="slider"><label>Cockpit camera shake <em>0 = steady · 1 = full</em></label><input type="range" min="0" max="1" step="0.05" id="setShake"></div>
+    <div class="slider"><label>Weather</label><select id="setWeather"><option value="auto">Auto (sometimes rain)</option><option value="clear">Always dry</option><option value="rain">Always rain</option></select></div>
+    <div class="slider"><label>Speed units</label><select id="setUnits"><option value="kmh">km/h</option><option value="mph">mph</option></select></div>
+    <div class="slider"><label>Touch controls</label><select id="setTouch"><option value="auto">Auto</option><option value="on">Always on</option><option value="off">Off</option></select></div>
+    <button class="big-btn alt" id="resetProgress" style="font-size:18px">Reset progress</button>
+  </div>
+</div></div>
+
+<div id="hud" class="screen">
+  <div class="hud-tl" id="hudTL">
+    <div class="track" id="hudTrack"></div>
+    <div class="time" id="hudTime">0:00.00</div>
+    <div class="sub"><span id="hudGate"></span><span class="pen" id="hudPen"></span><span id="hudPos"></span></div>
+  </div>
+  <canvas id="minimap" width="380" height="380"></canvas>
+  <div id="feed"></div>
+  <div id="stuck">Stuck or flipped? Press R to recover</div>
+  <div id="surface"></div>
+  <div class="hud-br">
+    <div class="drive">
+      <div class="lbl" id="driveLbl">4WD</div><div id="temps" style="font-size:12px;text-align:center;margin-bottom:2px"></div>
+      <svg class="wheelsvg" width="70" height="92" viewBox="0 0 70 92">
+        <rect x="22" y="10" width="26" height="72" rx="4" fill="#3d4d22" stroke="#8bbf3f" stroke-width="1.5"/>
+        <rect id="w0" x="6" y="12" width="12" height="22" rx="3"/><rect id="w1" x="52" y="12" width="12" height="22" rx="3"/>
+        <rect id="w2" x="6" y="58" width="12" height="22" rx="3"/><rect id="w3" x="52" y="58" width="12" height="22" rx="3"/>
+      </svg>
+      <div class="locks"><span id="lockF">LOCK F</span><span id="lockR">LOCK R</span></div>
+      <div class="bars"><div>Boost</div><div class="b" id="boostbar"><div></div></div></div>
+      <div class="dmgpanel" id="dmgpanel"><div class="dmghead">DAMAGE <span id="dmgTotal">0%</span></div>
+        <div class="drow"><span>ENG</span><div class="b" id="dEng"><div></div></div></div>
+        <div class="drow"><span>SUSP</span><div class="b" id="dSusp"><div></div></div></div>
+        <div class="drow"><span>TYRE</span><div class="b" id="dTire"><div></div></div></div>
+        <div class="drow"><span>BODY</span><div class="b" id="dBody"><div></div></div></div>
+      </div>
+    </div>
+    <canvas id="gauges" width="660" height="360"></canvas>
+  </div>
+  <div id="camhint">C camera (cockpit / chase / hood…) · V wipers · drag mouse to look around · R recover · Esc pause</div>
+</div>
+
+<div id="touch">
+  <div class="tbtn" id="tLeft" style="left:max(18px,env(safe-area-inset-left));bottom:40px">◀</div>
+  <div class="tbtn" id="tRight" style="left:calc(max(18px,env(safe-area-inset-left)) + 92px);bottom:40px">▶</div>
+  <div class="tbtn" id="tGas" style="right:max(18px,env(safe-area-inset-right));bottom:40px;width:86px;height:110px;border-radius:18px">GAS</div>
+  <div class="tbtn" id="tBrake" style="right:calc(max(18px,env(safe-area-inset-right)) + 100px);bottom:40px;border-radius:18px">BRAKE</div>
+  <div class="tbtn sm" id="tHand" style="right:calc(max(18px,env(safe-area-inset-right)) + 112px);bottom:132px">HAND</div>
+  <div class="tbtn sm" id="tBoost" style="right:max(24px,env(safe-area-inset-right));bottom:166px">NOS</div>
+  <div class="tbtn sm" id="tReset" style="left:max(18px,env(safe-area-inset-left));bottom:132px">R</div>
+  <div class="tbtn sm" id="tCam" style="left:calc(max(18px,env(safe-area-inset-left)) + 66px);bottom:132px">CAM</div>
+</div>
+<button id="pausebtn">❚❚ Pause</button>
+
+<div id="pause" class="screen overlay"><div class="panel" style="width:min(420px,100%)"><div class="flagbar"></div>
+  <div class="panel-head"><h2>PAUSED</h2></div>
+  <div class="panel-body" style="display:flex;flex-direction:column;gap:10px">
+    <button class="big-btn" id="pResume">Resume</button>
+    <button class="big-btn alt" id="pRestart">Restart</button>
+    <button class="big-btn alt" id="pReset">Recover to last checkpoint</button>
+    <button class="big-btn alt" id="pMenu">Quit to menu</button>
+  </div>
+</div></div>
+
+<div id="results" class="screen overlay"><div class="panel" style="width:min(640px,100%)"><div class="flagbar"></div>
+  <div class="panel-body" id="resBody"></div>
+</div></div>
+
+<script type="module">import "/src/main.js";</script>
+</body>
+</html>
