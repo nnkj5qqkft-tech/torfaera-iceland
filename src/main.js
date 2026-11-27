@@ -1,7 +1,8 @@
 import * as THREE from 'three';
+import { ready as translationReady } from './i18n.js';
 import { createWorld } from './scene.js';
 import { buildCar, WHEEL_RADIUS } from './carModel.js';
-import { Vehicle, COG_DROP, CORNER_NAMES } from './vehicle.js';
+import { Vehicle, COG_DROP } from './vehicle.js';
 import { Particles, TireTracks } from './effects.js';
 import { GameAudio } from './audio.js';
 import { Race, fmt } from './race.js';
@@ -15,6 +16,7 @@ import { createGarageScene } from './garageScene.js';
 import { createGarage } from './garage.js';
 import { newDamage } from './vehicle.js';
 import { clamp, lerp } from './noise.js';
+await translationReady; // translations must be loaded before textures and screens are built
 
 const $ = (id) => document.getElementById(id);
 const tick = () => new Promise((r) => setTimeout(r, 16));
@@ -946,11 +948,11 @@ function updateEffects(dt) {
   for (const e of v.events) {
     if (e.type === 'damage') {
       if (e.amount >= 0.025) {
-        const name = e.part === 'engine' ? 'Engine' : e.part === 'body' ? 'Bodywork' : `${CORNER_NAMES[e.idx]} ${e.part === 'susp' ? 'suspension' : 'tyre'}`;
+        const name = e.part === 'engine' ? 'Engine' : e.part === 'body' ? 'Bodywork' : PART_NAMES[e.part === 'susp' ? 'susp' : 'tire'][e.idx];
         const key = e.part + e.idx, now = performance.now();
         if (!damageMsgAt[key] || now - damageMsgAt[key] > 1500) {
           damageMsgAt[key] = now;
-          const txt = `${name[0].toUpperCase() + name.slice(1)} damaged · ${Math.round(e.value * 100)}%`;
+          const txt = `${name} damaged · ${Math.round(e.value * 100)}%`;
           if (race) race.msg(txt, 'bad'); else feed(txt, 'bad');
           $('dmgpanel').classList.remove('hit'); void $('dmgpanel').offsetWidth; $('dmgpanel').classList.add('hit');
         }
@@ -972,7 +974,7 @@ function updateEffects(dt) {
     } else if (e.type === 'shift') {
       audio.shift(e.up);
     } else if (e.type === 'puncture') {
-      const txt = `Puncture! ${CORNER_NAMES[e.idx]} tyre is going flat`;
+      const txt = `Puncture! ${PART_NAMES.tire[e.idx]} is going flat`;
       if (race) race.msg(txt, 'bad'); else feed(txt, 'bad');
     } else if (e.type === 'overheat') {
       const txt = 'Engine overheating! Ease off — better cooling helps';
@@ -1141,6 +1143,11 @@ let last = performance.now(), acc = 0;
 const STEP = 1 / 120;
 const prevPos = new THREE.Vector3();
 const damageMsgAt = {};
+// whole phrases (not "front-left" + "tyre") so they can be translated in any word order
+const PART_NAMES = {
+  tire: ['Front-left tyre', 'Front-right tyre', 'Rear-left tyre', 'Rear-right tyre'],
+  susp: ['Front-left suspension', 'Front-right suspension', 'Rear-left suspension', 'Rear-right suspension'],
+};
 
 function frame(now) {
   requestAnimationFrame(frame);

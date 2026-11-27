@@ -205,25 +205,26 @@
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
-  "/src/audio.js": "/src/audio.js?v=88",
-  "/src/venues/index.js": "/src/venues/index.js?v=88",
-  "/src/venues/hella.js": "/src/venues/hella.js?v=88",
-  "/src/garageScene.js": "/src/garageScene.js?v=88",
-  "/src/garage.js": "/src/garage.js?v=88",
-  "/src/builds.js": "/src/builds.js?v=88",
-  "/src/engines.js": "/src/engines.js?v=88",
-  "/src/carModel.js": "/src/carModel.js?v=88",
-  "/src/cockpit.js": "/src/cockpit.js?v=88",
-  "/src/effects.js": "/src/effects.js?v=88",
-  "/src/main.js": "/src/main.js?v=88",
-  "/src/noise.js": "/src/noise.js?v=88",
-  "/src/progress.js": "/src/progress.js?v=88",
-  "/src/race.js": "/src/race.js?v=88",
-  "/src/scene.js": "/src/scene.js?v=88",
-  "/src/vehicle.js": "/src/vehicle.js?v=88",
-  "/src/weather.js": "/src/weather.js?v=88",
-  "/src/world.js": "/src/world.js?v=88",
-  "/src/tires.js": "/src/tires.js?v=88"
+  "./src/audio.js": "./src/audio.js?v=91",
+  "./src/venues/index.js": "./src/venues/index.js?v=91",
+  "./src/venues/hella.js": "./src/venues/hella.js?v=91",
+  "./src/garageScene.js": "./src/garageScene.js?v=91",
+  "./src/garage.js": "./src/garage.js?v=91",
+  "./src/builds.js": "./src/builds.js?v=91",
+  "./src/engines.js": "./src/engines.js?v=91",
+  "./src/carModel.js": "./src/carModel.js?v=91",
+  "./src/cockpit.js": "./src/cockpit.js?v=91",
+  "./src/effects.js": "./src/effects.js?v=91",
+  "./src/main.js": "./src/main.js?v=91",
+  "./src/noise.js": "./src/noise.js?v=91",
+  "./src/progress.js": "./src/progress.js?v=91",
+  "./src/race.js": "./src/race.js?v=91",
+  "./src/scene.js": "./src/scene.js?v=91",
+  "./src/vehicle.js": "./src/vehicle.js?v=91",
+  "./src/weather.js": "./src/weather.js?v=91",
+  "./src/world.js": "./src/world.js?v=91",
+  "./src/tires.js": "./src/tires.js?v=91",
+  "./src/i18n.js": "./src/i18n.js?v=91"
 } }
 </script>
 </head>
@@ -305,6 +306,7 @@
 <div id="settings" class="screen overlay"><div class="panel" style="width:min(560px,100%)"><div class="flagbar"></div>
   <div class="panel-head"><h2>SETTINGS</h2><button class="back" data-go="menu">‹ Back</button></div>
   <div class="panel-body">
+    <div class="slider"><label>Language</label><select id="setLang"><option value="tr">Your translation (lang/translation.txt)</option><option value="en">English</option></select></div>
     <div class="slider"><label>Graphics quality</label><select id="setQuality"><option value="low">Low (fast)</option><option value="medium">Medium</option><option value="high">High</option></select><div style="color:var(--muted);font-size:14px;margin-top:4px">Quality changes apply after reload.</div></div>
     <div class="slider"><label>Volume</label><input type="range" min="0" max="1" step="0.05" id="setVolume"></div>
     <div class="slider"><label>Camera rotate sensitivity</label><input type="range" min="0.3" max="2" step="0.1" id="setSens"></div>
@@ -374,6 +376,6 @@
   <div class="panel-body" id="resBody"></div>
 </div></div>
 
-<script type="module">import "/src/main.js";</script>
+<script type="module">import "./src/main.js";</script>
 </body>
 </html>

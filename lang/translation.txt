@@ -1,0 +1,2166 @@
+# =====================================================================
+#  TORFÆRA ICELAND — translation file / þýðingarskrá
+# =====================================================================
+#
+#  HOW TO TRANSLATE
+#  Under each English line there is a line starting with  =
+#  Write your translation after the  =  sign, like this:
+#
+#      Reset progress
+#      = Endurstilla framvindu
+#
+#  - Leave a line as just  =  to keep the English text.
+#  - {} is a number or a name the game fills in (a time, money, a track name...).
+#    Keep every {} in your translation. You may move it, e.g.
+#        {} pts
+#        = {} stig
+#  - Lines starting with # are notes and are ignored.
+#  - Save the file as UTF-8 (normal in most editors) so Icelandic letters work.
+#  - Put the file back at  lang/translation.txt  in the game folder and reload.
+#    In Settings → Language you can switch between your translation and English.
+#
+#  HVERNIG Á AÐ ÞÝÐA
+#  Skrifaðu þýðinguna á eftir  =  undir hverri enskri línu.
+#  Ef þú skilur  =  eftir tómt helst enski textinn.
+#  {} er tala eða nafn sem leikurinn setur inn — haltu öllum {} í þýðingunni.
+#  Vistaðu skrána sem UTF-8 og settu hana í  lang/translation.txt  í leikjamöppunni.
+#
+#  Some lines are pieces of one sentence (split around a key name or bold word),
+#  e.g. 'Low range installed: press' + L + 'while driving…'. Translate each piece
+#  so they still read well together.
+# =====================================================================
+
+
+
+
+
+
+
+# ---------------------------------------------------------------------
+#  Main menu, settings, HUD, pause and touch buttons
+#  (index.html)
+# ---------------------------------------------------------------------
+
+Torfæra Iceland
+=
+
+TORFÆRA
+=
+
+ICELAND
+=
+
+Mótar landslagið…
+=
+
+Íslensk torfærukeppni · climb, crawl, splash
+=
+
+PLAY
+=
+
+Time Trial · Hill Climb · Obstacle Challenge
+=
+
+REAL TRACKS
+=
+
+Hella · Tröllkonugil (approximate recreation)
+=
+
+CAREER
+=
+
+From beginner to Icelandic champion
+=
+
+FREE ROAM
+=
+
+Explore the arena, no timer
+=
+
+CHAMPIONSHIP
+=
+
+Eight stages, points against rivals
+=
+
+GARAGE
+=
+
+Tímaur & Túttan · tune, customise, repair, test
+=
+
+SETTINGS
+=
+
+W/S drive · A/D steer · Space handbrake · Shift nitrous · L low range · R recover · C camera · V wipers · Esc pause
+=
+
+‹ Back
+=
+
+Win a medal to unlock the next round. Prize money pays for upgrades in the garage.
+=
+
+CHALLENGES · bonus money
+=
+
+ÍSLANDSMEISTARAMÓT
+=
+
+TÍMAUR
+=
+
+VEHICLE SELECT
+=
+
+ENGINE
+=
+
+SUSPENSION
+=
+
+TIRES & WHEELS
+=
+
+DRIVETRAIN
+=
+
+BODY & PAINT
+=
+
+REPAIRS
+=
+
+TEST DRIVE
+=
+
+SAVE BUILD
+=
+
+Restore default settings
+=
+
+Orbit
+=
+
+Front
+=
+
+Rear
+=
+
+Left
+=
+
+Right
+=
+
+Top
+=
+
+Engine bay
+=
+
+Wheels & suspension
+=
+
+Interior
+=
+
+▶ START ENGINE
+=
+
+REV (hold)
+=
+
+Language
+=
+
+Your translation (lang/translation.txt)
+=
+
+English
+=
+
+Graphics quality
+=
+
+Low (fast)
+=
+
+Medium
+=
+
+High
+=
+
+Quality changes apply after reload.
+=
+
+Volume
+=
+
+Camera rotate sensitivity
+=
+
+Cockpit camera shake
+=
+
+0 = steady · 1 = full
+=
+
+Weather
+=
+
+Auto (sometimes rain)
+=
+
+Always dry
+=
+
+Always rain
+=
+
+Speed units
+=
+
+mph
+=
+
+Touch controls
+=
+
+Auto
+=
+
+Always on
+=
+
+Off
+=
+
+Reset progress
+=
+
+Stuck or flipped? Press R to recover
+=
+
+4WD
+=
+
+LOCK F
+=
+
+LOCK R
+=
+
+Boost
+=
+
+DAMAGE
+=
+
+ENG
+=
+
+SUSP
+=
+
+TYRE
+=
+
+BODY
+=
+
+C camera (cockpit / chase / hood…) · V wipers · drag mouse to look around · R recover · Esc pause
+=
+
+GAS
+=
+
+BRAKE
+=
+
+HAND
+=
+
+NOS
+=
+
+CAM
+=
+
+❚❚ Pause
+=
+
+PAUSED
+=
+
+Resume
+=
+
+Restart
+=
+
+Recover to last checkpoint
+=
+
+Quit to menu
+=
+
+
+# ---------------------------------------------------------------------
+#  Language setting
+#  (src/i18n.js)
+# ---------------------------------------------------------------------
+
+— file is empty
+=
+
+
+# ---------------------------------------------------------------------
+#  Menus, results, career, championship, repairs and in-race messages
+#  (src/main.js)
+# ---------------------------------------------------------------------
+
+Mótar landslagið… (shaping the land)
+=
+
+Smíðar torfærubílinn… (building your 4x4)
+=
+
+Undirbýr keppnina… (preparing the event)
+=
+
+No low-range transfer case (buy it in the Garage)
+=
+
+4L · low range engaged
+=
+
+4H · high range
+=
+
+Time Trial
+=
+
+Hill Climb
+=
+
+Obstacle Challenge
+=
+
+Best {}
+=
+
+🔒 Unlock in Career
+=
+
+Stage {} · {}
+=
+
+Stage {} — {}
+=
+
+🔒 Win a medal in the previous round
+=
+
+Your result: {} {}
+=
+
+{} P{} · score {}
+=
+
+▶ Next
+=
+
+Stage
+=
+
+Track
+=
+
+Your result
+=
+
+Eight stages against Iceland's best torfæru drivers, from the beginner course to the grand final. Each stage is scored on completion, time and penalties (1000 for finishing + up to 1000 for pace; a DNF scores by gates cleared). Championship points by stage position: {}. Stages unlock one after another.
+=
+
+Start championship
+=
+
+You
+=
+
+Þú · {}
+=
+
+Stages
+=
+
+Championship leaderboard
+=
+
+Driver
+=
+
+Points
+=
+
+Total score
+=
+
+Championship complete!
+=
+
+Stage {}: {} ›
+=
+
+New championship
+=
+
+Abandon
+=
+
+Abandon this championship?
+=
+
+{} damaged · power −{}%
+=
+
+Suspension
+=
+
+Tyres
+=
+
+damage {} · tread worn {}
+=
+
+Bodywork
+=
+
+{} · dents & {} scratches
+=
+
+DAMAGE & REPAIRS
+=
+
+Repair {} kr.
+=
+
+Repair all · {} kr.
+=
+
+Wash (free) · {} dirty
+=
+
+Free field patch (halves engine, suspension and tyre damage)
+=
+
+Reload now to apply graphics quality?
+=
+
+Erase all money, upgrades and career progress?
+=
+
+Challenge: {} · +{} kr.
+=
+
++{} kr.
+=
+
+Completed
+=
+
+Test drive · {}
+=
+
+Free practice · {}
+=
+
+Free roam · Frjáls akstur
+=
+
+Iceland
+=
+
+{} · points (max 350)
+=
+
+Back to garage
+=
+
+Unlocked: Stage {} — {}
+=
+
+ÍSLANDSMEISTARI! Career complete
+=
+
+Championship finished: P{}{}
+=
+
+· bonus {} kr.
+=
+
+DNF · {}/{} gates
+=
+
+SCORE {}
+=
+
+Drive {}
+=
+
+Penalties +{}s
+=
+
+Missed gates {}
+=
+
+Markers hit {}
+=
+
+Position P{}
+=
+
+Truck condition: {}% damaged{}
+=
+
+Time
+=
+
+Score
+=
+
+Garage
+=
+
+Menu
+=
+
+{} MEDAL
+=
+
+TIME UP — DNF
+=
+
+Finish 1000 + pace {} (par {})
+=
+
+DNF: {} gates cleared
+=
+
+New best!
+=
+
+· repairs in the Garage: {} kr.
+=
+
+Pts
+=
+
+Next stage ›
+=
+
+Retry
+=
+
+Standings
+=
+
+Career
+=
+
+{} pts
+=
+
+Distance {} / 350
+=
+
+Markers −{}
+=
+
+Reversing −{}
+=
+
+Stops −{}
+=
+
+Time {}
+=
+
+Approximate recreation of {} — scoring follows the AKÍS Formula Offroad rules (distance points up to 350, marker −20, reversing −40, stopping −10).
+=
+
+Real tracks
+=
+
+TOP REACHED
+=
+
+TIME UP
+=
+
+RUN OVER
+=
+
+Recoveries −{}
+=
+
+APPROXIMATE RECREATION
+=
+
+Terrain from the EU-DEM 25 m elevation model and ravines traced from satellite imagery of the real venue. Track lines, gates and markers are estimated from 2026 competition footage — not a verified layout. Research notes:
+=
+
+Free practice at {}
+=
+
+Points track: 50 per gate up to 350 · {}s limit · best {}
+=
+
+Race ›
+=
+
+Cockpit
+=
+
+Chase
+=
+
+Hood
+=
+
+Far chase
+=
+
+Camera: {}
+=
+
+Wipers: on
+=
+
+Wipers: auto
+=
+
+Bogged down! Ease off the throttle, rock it back and forth — or lower tyre pressure
+=
+
+{} damaged · {}%
+=
+
+VELTA! Rollover
+=
+
+Puncture! {} is going flat
+=
+
+Engine overheating! Ease off — better cooling helps
+=
+
+GEAR · RPM×1000
+=
+
+ENG {}°
+=
+
+BRK {}°
+=
+
+· {}s left
+=
+
+{} · {}s left{}
+=
+
+Gate {}/{}{}
+=
+
+Vatnaakstur! skimming
+=
+
+Airborne {}s
+=
+
+{} Press R {}to recover{}
+=
+
+Rolled over!
+=
+
+Stuck?
+=
+
+(R button)
+=
+
+(−40 pts)
+=
+
+to the last checkpoint (+10s)
+=
+
+Front-left tyre
+=
+
+Front-right tyre
+=
+
+Rear-left tyre
+=
+
+Rear-right tyre
+=
+
+Front-left suspension
+=
+
+Front-right suspension
+=
+
+Rear-left suspension
+=
+
+Rear-right suspension
+=
+
+Error:
+=
+
+
+# ---------------------------------------------------------------------
+#  Race messages (gates, penalties, countdown)
+#  (src/race.js)
+# ---------------------------------------------------------------------
+
+Recovery −40 pts
+=
+
+Reset +{}s
+=
+
+ÁFRAM!
+=
+
+Missed gate {} +{}s
+=
+
+Gate {}/{} {}
+=
+
+Touched a marker −20 pts
+=
+
+Hit marker +{}s
+=
+
+Stopped −10 pts
+=
+
+Reversing −40 pts
+=
+
+Þú (You)
+=
+
+
+# ---------------------------------------------------------------------
+#  Rival drivers and challenges
+#  (src/progress.js)
+# ---------------------------------------------------------------------
+
+Haukur „Hamar" Þórsson
+=
+
+Sigga Jökuls
+=
+
+Bjarki Grjótgarður
+=
+
+Elín Hraundal
+=
+
+Ómar Vatnsberi
+=
+
+Gummi Brekka
+=
+
+Dísa Drulla
+=
+
+Gullverðlaun
+=
+
+Win a gold medal on any stage.
+=
+
+Hreinn akstur
+=
+
+Finish a stage with zero penalties.
+=
+
+Brekkubani
+=
+
+Climb Brekkan in under 4.5 seconds.
+=
+
+Eldfjallafari
+=
+
+Finish Eldfjallið, the volcano stage.
+=
+
+Óskaddaður
+=
+
+Finish a stage taking less than 2% damage.
+=
+
+Flugmaður
+=
+
+Stay airborne for 2.5 seconds (any mode).
+=
+
+Vatnaskíði
+=
+
+Skim 120 m across water in one go.
+=
+
+Íslandsmeistari
+=
+
+Win the 8-stage championship.
+=
+
+
+# ---------------------------------------------------------------------
+#  Track names, track descriptions and ground types
+#  (src/world.js)
+# ---------------------------------------------------------------------
+
+Moss
+=
+
+Rock
+=
+
+Water
+=
+
+Byrjendabraut
+=
+
+Beginner circuit · mud, rocks, river, jump
+=
+
+Brekkan
+=
+
+Hill climb · 45° gravel face
+=
+
+Grjót og Vatn
+=
+
+Obstacle challenge · ditches, lava, whoops
+=
+
+Vatnaakstur
+=
+
+Water run · skim across the lake
+=
+
+Íslandsmeistaramótið
+=
+
+Grand final · everything at once
+=
+
+Árnar
+=
+
+River slalom · five stream crossings through narrow marked gates
+=
+
+Eldfjallið
+=
+
+Extreme · climb a volcano, drop into the crater, massive rock maze
+=
+
+Hraunbraut
+=
+
+Torfæra course · rock passage, mounds, steep hill, off-camber, deep mud, stream, boulders
+=
+
+
+# ---------------------------------------------------------------------
+#  Real track: Hella
+#  (src/venues/hella.js)
+# ---------------------------------------------------------------------
+
+Hella · Braut 1
+=
+
+Tröllkonugil · steep black-sand face out of the ravine (approximate, from 2026 footage)
+=
+
+Hella
+=
+
+Tröllkonugil, Rangárvellir
+=
+
+
+# ---------------------------------------------------------------------
+#  Garage screens
+#  (src/garage.js)
+# ---------------------------------------------------------------------
+
+{} kr.
+=
+
+{} tyres
+=
+
+{} wheels
+=
+
+New paint
+=
+
+Not enough money ({} needed)
+=
+
+Bought & installed · −{}
+=
+
+Black sand
+=
+
+Mud
+=
+
+Volcanic rock
+=
+
+Gravel
+=
+
+Grass & moss
+=
+
+PERFORMANCE {}
+=
+
+· PREVIEW
+=
+
+{} HP
+=
+
+Power
+=
+
+{} Nm
+=
+
+Torque
+=
+
+0–100 km/h
+=
+
+{} km/h
+=
+
+Top speed
+=
+
+Grip · mud
+=
+
+Grip · rock
+=
+
+Grip · sand
+=
+
+{} cm
+=
+
+Travel
+=
+
++{} cm
+=
+
+Clearance
+=
+
+Braking
+=
+
+Protection
+=
+
+{} HP stock →
+=
+
+{} HP tuned
+=
+
+{} item(s) in preview — buy to keep
+=
+
+Unsaved changes
+=
+
+Build saved ✓
+=
+
+Previewing: {}
+=
+
+Buy · {}
+=
+
++{}% power
+=
+
+Installed
+=
+
+Preview
+=
+
+Owned
+=
+
+PER-CORNER SETUP
+=
+
+Spring
+=
+
+{} N/mm, progressive to {} N/mm at full bump
+=
+
+Compression damping
+=
+
+{} N·s/m (blows off to {}% above {} m/s)
+=
+
+Rebound damping
+=
+
+{} N·s/m, rising to {} deep in the stroke
+=
+
+{} cm · static sag about {}%
+=
+
+Bump stops
+=
+
+last {} cm, up to {} kN + {} kN damping
+=
+
+Max strut force
+=
+
+{} kN
+=
+
+Anti-roll
+=
+
+Damage
+=
+
+only when the wheel hits the solid stop faster than {} m/s, a pinch on rock above {} m/s, or a ledge hit above {} m/s
+=
+
+CUSTOM TYRE DESIGN
+=
+
+FICTIONAL
+=
+
+Paddle
+=
+
+Lug (mud)
+=
+
+Taller paddles bite deeper in sand and water but skate on rock and grass; more paddles run smoother and grip hard ground better. Deeper lugs clear mud. Weight is estimated from the size.
+=
+
+Diameter
+=
+
+Section width
+=
+
+Paddle count
+=
+
+Paddle height
+=
+
+Lug depth
+=
+
+Choose which truck you race with. Each keeps its own engine, parts, settings, paint and damage.
+=
+
+(tuned {} HP)
+=
+
+✓ Active for racing
+=
+
+Click to select
+=
+
+{} · {} HP{}
+=
+
+Engine
+=
+
+@ {} rpm {}
+=
+
+{} Nm ({} lb-ft) @ {} rpm
+=
+
+Displacement
+=
+
+Layout
+=
+
+Fuel
+=
+
+Block
+=
+
+Redline
+=
+
+{} rpm · safe max {} rpm
+=
+
+{} Use
+=
+
+view and
+=
+
+START ENGINE
+=
+
+to see and hear it.
+=
+
+(stock {} HP)
+=
+
+{} rpm
+=
+
+Safe range {}–{} rpm (tuning raises the ceiling). Higher revs run hotter.
+=
+
+Rev limiter
+=
+
+Throttle map
+=
+
+Progressive
+=
+
+Aggressive
+=
+
+Linear
+=
+
+Progressive = easier crawling; aggressive = instant response.
+=
+
+{}{} cm
+=
+
+Ride height
+=
+
+Higher clears rocks; lower is more stable.
+=
+
+Spring stiffness
+=
+
+Fixed shocks — buy adjustable coilovers to tune.
+=
+
+Soft = crawling & bumps, stiff = jumps & speed.
+=
+
+Compression damping (bump)
+=
+
+Firmer resists bottoming on landings; softer soaks up rocks.
+=
+
+Controls how fast the wheel extends: more stops the bounce, too much and the tyre leaves the ground over holes.
+=
+
+Hydraulic stops in the last part of travel: firmer for big jumps, softer for crawling.
+=
+
+Anti-roll bar
+=
+
+Disconnected
+=
+
+Less = more articulation over rocks; more = flatter at speed but wheels lift on uneven ground.
+=
+
+All
+=
+
+VERIFIED SPECS
+=
+
+SPECS UNVERIFIED
+=
+
+GAME TYRE
+=
+
+CUSTOM · FICTIONAL
+=
+
+From the manufacturer source
+=
+
+est.
+=
+
+Game estimate, not a real specification
+=
+
+Size
+=
+
+{} · listed as "{}"
+=
+
+Overall diameter
+=
+
+(read from the listed size)
+=
+
+Weight
+=
+
+{} lb ({} kg)
+=
+
+Paddles
+=
+
+Tread width
+=
+
+Tread depth
+=
+
+Ply
+=
+
+{}-ply
+=
+
+Rim
+=
+
+Recommended pressure
+=
+
+Max load
+=
+
+Note
+=
+
+In-game pressure range
+=
+
+{}–{} psi
+=
+
+Water / skim
+=
+
+Dirt
+=
+
+Fitted
+=
+
+Included
+=
+
+(verified size)
+=
+
+(game size)
+=
+
+clears the body
+=
+
+rubs — needs lift
+=
+
+TYRES & WHEELS
+=
+
+✓ = manufacturer data (see research/tires.md).
+=
+
+= game estimate. {}The game does not claim that the real TÍMAUR or TÚTTAN uses this tyre.
+=
+
+CLASS RULES
+=
+
+Modified
+=
+
+Unlimited
+=
+
+TERRAIN SUITABILITY
+=
+
+(game model at this pressure)
+=
+
+SIZE & CLEARANCE
+=
+
+{} Sizes are drawn and simulated relative to the stock 40" tyre.
+=
+
+CONDITION
+=
+
+🔍 Inspect wheel in 3D
+=
+
+▶ Surface test
+=
+
+WHEELS
+=
+
+RIM COLOUR
+=
+
+Mud-terrain
+=
+
+Custom
+=
+
+This is a made-up tyre, not a real product.
+=
+
+No spec sheet could be verified for this tyre.
+=
+
+Rubs at full bump:
+=
+
+needs about {} cm more lift. Steering lock is limited until it clears.
+=
+
+Clears the body with {} cm to spare (game geometry).
+=
+
+{} psi
+=
+
+Tyre pressure
+=
+
+Low: bigger footprint, floats on sand and grips rock, but the sidewall flexes, drags on hard ground and pinch-flats on sharp rock. High: firmer, faster, sinks more.
+=
+
+PUNCTURED
+=
+
+tread {}% · damage {}%{}
+=
+
+{} m up
+=
+
+{} m · spin {}%
+=
+
+Flat, 4 s (feathering the throttle)
+=
+
+45° climb, 5 s
+=
+
+Run with this build, tyre, size and pressure on test ground (headless physics).
+=
+
+DRIVE MODE
+=
+
+2WD (rear)
+=
+
+{}% front
+=
+
+4WD torque split (front)
+=
+
+More front torque pulls up climbs; more rear is livelier.
+=
+
+Final drive
+=
+
+Short = acceleration & climbing, long = top speed.
+=
+
+Low range installed: press
+=
+
+while driving to switch 4H / 4L (2.6:1).
+=
+
+Buy the low-range transfer case for crawling gears (L key).
+=
+
+LOCKED
+=
+
+open
+=
+
+LOCKERS
+=
+
+Front: {}
+=
+
+Rear: {}
+=
+
+locked
+=
+
+LSD
+=
+
+Applies to unlocked axles (now: front {}, rear {}).
+=
+
+Limited-slip preload
+=
+
+PAINT · {} per change
+=
+
+Default: {}.
+=
+
+ACCENT (scoop & shocks)
+=
+
+RACING NUMBER
+=
+
+SPONSOR DECALS
+=
+
+Team graphics
+=
+
+Clean (no decals)
+=
+
+FLAGS
+=
+
+MUD & DIRT LOOK
+=
+
+none
+=
+
+original military green
+=
+
+Túttan pink
+=
+
+Team flags
+=
+
+Icelandic flags
+=
+
+No flags
+=
+
+Real (builds up)
+=
+
+Always muddy
+=
+
+Always clean
+=
+
+REPAIRS · BRAKES & DURABILITY
+=
+
+limiter {}
+=
+
+Discard unsaved changes to this build?
+=
+
+{} selected · {}
+=
+
+Buy or undo the previewed items before saving
+=
+
+{} build saved
+=
+
+Restore default settings, paint and decals for this car? Bought parts stay installed.
+=
+
+Default settings restored — press SAVE BUILD to keep them
+=
+
+… CRANKING
+=
+
+■ STOP ENGINE
+=
+
+{} rpm{}
+=
+
+· LIMITER
+=
+
+Save changes to this build before leaving?
+=
+
+Leave without buying the previewed items? Unsaved changes will be discarded.
+=
+
+
+# ---------------------------------------------------------------------
+#  Garage wall signs
+#  (src/garageScene.js)
+# ---------------------------------------------------------------------
+
+TÍMAUR RACING
+=
+
+TÚTTAN RACING
+=
+
+TORFÆRA ÍSLAND
+=
+
+VERKSTÆÐI · WORKSHOP
+=
+
+
+# ---------------------------------------------------------------------
+#  Cars, parts, wheels and tyre sizes
+#  (src/builds.js)
+# ---------------------------------------------------------------------
+
+Tímaur Racing
+=
+
+The green monster: planted, grippy and forgiving, with a screaming small-block.
+=
+
+TÚTTAN
+=
+
+Túttan Racing
+=
+
+The pink #9: big-cube Godzilla torque, sharper steering, a little less forgiving.
+=
+
+Intake
+=
+
+Stock air cleaner
+=
+
+Cold-air intake
+=
+
+Tunnel-ram race intake
+=
+
+Stock intake
+=
+
+Ported intake + 95 mm throttle body
+=
+
+Exhaust
+=
+
+Stock headers
+=
+
+Long-tube headers
+=
+
+Open race headers
+=
+
+Tuning
+=
+
+Stock carb & distributor
+=
+
+Holley 850 + ignition curve
+=
+
+Race carb + MSD ignition
+=
+
+Stock ECU
+=
+
+ECU street tune
+=
+
+ECU race tune
+=
+
+Throttle response
+=
+
+Stock linkage
+=
+
+Quick-action throttle
+=
+
+Race throttle + lightweight flywheel
+=
+
+Cooling
+=
+
+Stock radiator
+=
+
+Aluminium radiator + fans
+=
+
+Race radiator + oil cooler
+=
+
+Shocks
+=
+
+Fixed shocks
+=
+
+Adjustable coilovers
+=
+
+Remote-reservoir race shocks
+=
+
+Suspension travel
+=
+
+52 cm travel
+=
+
+60 cm long-travel
+=
+
+68 cm long-travel
+=
+
+76 cm race travel
+=
+
+Ground clearance (lift)
+=
+
+Stock height
+=
+
++8 cm lift
+=
+
++16 cm lift
+=
+
++25 cm lift
+=
+
+Steering
+=
+
+Stock rack
+=
+
+Quick-ratio rack
+=
+
+Hydraulic 4-wheel steer
+=
+
+Race 4-wheel steer
+=
+
+Tyre compound
+=
+
+Standard rubber
+=
+
+Soft compound
+=
+
+Sticky competition
+=
+
+Ultra-soft torfæra
+=
+
+Gearbox
+=
+
+Stock 5-speed
+=
+
+Close-ratio 5-speed
+=
+
+Transfer case
+=
+
+Single range
+=
+
+Low-range transfer case (2.6:1)
+=
+
+Differentials
+=
+
+Limited-slip diffs
+=
+
+Rear locker
+=
+
+Front & rear lockers
+=
+
+Selectable air lockers
+=
+
+Brakes
+=
+
+Stock brakes
+=
+
+Big-bore calipers
+=
+
+4-piston race brakes
+=
+
+Twin-caliper race brakes
+=
+
+Brake cooling
+=
+
+Stock rotors
+=
+
+Vented rotors
+=
+
+Ducted race cooling
+=
+
+Chassis protection
+=
+
+Stock
+=
+
+Skid plates + bash bar
+=
+
+Full belly armour + cage gussets
+=
+
+Suspension protection
+=
+
+Arm & shock guards
+=
+
+Forged arms + guards
+=
+
+Steel beadlock
+=
+
+Heavy but tough.
+=
+
+Forged alloy beadlock
+=
+
+Lighter: quicker to spin up.
+=
+
+Chrome classic
+=
+
+Old-school shine, a bit heavy.
+=
+
+38" tyres
+=
+
+Lighter, quicker, less clearance.
+=
+
+40" tyres
+=
+
+Stock size.
+=
+
+42" tyres
+=
+
+More clearance and climbing, heavier.
+=
+
+
+# ---------------------------------------------------------------------
+#  Engine information
+#  (src/engines.js)
+# ---------------------------------------------------------------------
+
+Chevrolet 350 SBC V8
+=
+
+SBC 350
+=
+
+5.7 L · 350 cu in
+=
+
+Small-block V8 · 2 valves/cyl · pushrod
+=
+
+Holley 4-barrel carburettor
+=
+
+Cast-iron block, aluminium heads
+=
+
+High-revving, lumpy race cam, sharp throttle.
+=
+
+Ford 7.3L Godzilla V8
+=
+
+7.3 Godzilla
+=
+
+7.3 L · 445 cu in
+=
+
+Big-bore V8 · 2 valves/cyl · pushrod
+=
+
+Port fuel injection · ECU
+=
+
+Cast-iron block, iron heads
+=
+
+Huge low-end torque, deep and heavy, more peak power.
+=
+
+
+# ---------------------------------------------------------------------
+#  Tyres (names of real products are best left as they are)
+#  (src/tires.js)
+# ---------------------------------------------------------------------
+
+Class legality shown is from the 2014 NEZ Formula Offroad rules (10.3.1 / 10.3.2). The current AKÍS torfæra code (classes: sérútbúnir, sérútbúnir götubílar, götubílar) puts tyre rules in separate technical rules that could not be checked, so they may differ.
+=
+
+Padla Trak
+=
+
+Sand Tires Unlimited
+=
+
+Purpose-built sand paddle. Scoops black sand and water, weak sideways and on rock.
+=
+
+Legal (named in 10.3.1)
+=
+
+Legal
+=
+
+33 lb uncut / 22 lb comp #2
+=
+
+8–10 psi
+=
+
+31 x 31 x 21 (32+ inflated)
+=
+
+51 lb uncut / 33 lb comp #2
+=
+
+15" wheel, 15–18" rim
+=
+
+Listed for 450+ WHP
+=
+
+Multipaddle
+=
+
+Unverified maker
+=
+
+Many-paddle competition tyre named in the class rules. No manufacturer spec sheet found, so every number shown is a game estimate.
+=
+
+Game-estimate size
+=
+
+Super Swamper TSL Bogger
+=
+
+Interco
+=
+
+Huge bias-ply TSL lugs. Digs and self-cleans in mud and wet sand; heavy, with modest rock grip.
+=
+
+Only if DOT-approved (DOT status per size not verified here)
+=
+
+38.5x15/15LT (B-132)
+=
+
+15" × 10–12" wide
+=
+
+6 PR / 4-ply
+=
+
+3000 lb @ 45 psi
+=
+
+39.5x18/15LT (B-103)
+=
+
+15" × 12" wide
+=
+
+2750 lb @ 25 psi
+=
+
+15" × 8.5–11" wide
+=
+
+3195 lb @ 30 psi
+=
+
+19.5/44-15LT (B-101)
+=
+
+3000 lb @ 25 psi
+=
+
+BOG-5417
+=
+
+54x19.5/17LT (BOG-5417)
+=
+
+17" × 12" wide
+=
+
+3640 lb @ 25 psi
+=
+
+Generic mud-terrain
+=
+
+Game tyre (not a real product)
+=
+
+An all-round lugged tyre. Not modelled on any specific product.
+=
+
+Only if DOT-approved
+=
+
+CUSTOM · Hraun Grip
+=
+
+Custom (fictional)
+=
+
+Made-up sticky siped compound for volcanic rock. Poor in mud. Not a real product.
+=
+
+Not legal (not a listed paddle or DOT tyre)
+=
+
+Legal if rubber, air-filled, no chains
+=
+
+CUSTOM · Hraðbraut A/T
+=
+
+Made-up low-drag all-terrain for fast runs. Packs up in mud. Not a real product.
+=
+
+CUSTOM · Your own design
+=
+
+Design the tread yourself: paddle or lug, diameter, width, paddle count and height or lug depth. Not a real product; every number is a game value.
+=
+
+Not legal (only Multipaddle and Padla Trak paddles are named)
+=
+
+{}x{} {} (custom)
+=
+
+{}-paddle, {}" paddles
+=
+
+lug, {}/32" deep
+=
+
+38" (game size)
+=
+
+40" (game size)
+=
+
+42" (game size)
+=
+
+
+# ---------------------------------------------------------------------
+#  Cockpit gauges
+#  (src/cockpit.js)
+# ---------------------------------------------------------------------
+
+RPM ×1000
+=
+
+
+# ---------------------------------------------------------------------
+#  Car stickers and decals (brand names: best left as they are)
+#  (src/carModel.js)
+# ---------------------------------------------------------------------
+
+Brynja
+=
+
+TIS-11
+=
+
+Wiko
+=
+
+Hoosier
+=
+
+7.3L GODZILLA
+=
+
+CHEVROLET 350
+=
+
+FORD 7.3L
+=
+
+
+# ---------------------------------------------------------------------
+#  Banners at the tracks
+#  (src/scene.js)
+# ---------------------------------------------------------------------
+
+TORFÆRUKEPPNI
+=
+
+TÍMATAKA
+=
+
+TORFÆRA · {}
+=
